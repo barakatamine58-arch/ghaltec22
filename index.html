@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة سوق الماشية - ghaltec-agri-platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Changa:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- مكتبة jsPDF لعرض ورقة السوق الرسمية -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- مكتبة html5-qrcode لتشغيل الكاميرا وسكانير الكود QR الحقيقي -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <!-- الهيدر العام لمنصة سوق الماشية -->
+    <header class="main-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <span class="logo-icon">🏛️</span>
+          <div>
+            <h1>مَنَّصَّةُ سُوقِ المَاشِيَةِ</h1>
+            <small>المملكة المغربية - نظام التتبع والرقابة الرقمية</small>
+          </div>
+        </div>
+        <div class="system-status">
+          <span class="indicator-dot active"></span>
+          <span>النظام المركزي مشتغل بسلامة 🟢</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط تتبع المسار والـ Routing الفوري (Hash Navigation) -->
+    <nav class="routing-nav">
+      <a href="#home" class="nav-link active" id="nav-home">🏠 الرئيسية</a>
+      <a href="#admin" class="nav-link" id="nav-admin" onclick="checkRouteAccess('admin')">🏛️ المديرية الإقليمية</a>
+      <a href="#register" class="nav-link" id="nav-register" onclick="checkRouteAccess('register')">📝 تقييد فلاح جديد</a>
+      <a href="#farmer" class="nav-link" id="nav-farmer" onclick="checkRouteAccess('farmer')">🐑 فضاء الكساب</a>
+      <a href="#checkpoint" class="nav-link" id="nav-checkpoint" onclick="checkRouteAccess('checkpoint')">👮 الصنك وباب السوق</a>
+      <a href="#buyer" class="nav-link" id="nav-buyer">🛒 المواطن والشاري</a>
+    </nav>
+
+    <!-- الإشعارات العائمة للمنصة (Toasts) -->
+    <div id="toastNotification" class="toast hidden"></div>
+
+    <main id="appContainer">
+      
+      <!-- ================= 1. الصفحة الرئيسية (HOME VIEW) ================= -->
+      <section id="homeView" class="route-view">
+        <div class="welcome-banner">
+          <h2>مرحباً بك فـ "منصة سوق الماشية" الوطنية الموحدة 🇲🇦</h2>
+          <p>النظام الرقمي الرسمي لتسجيل الفلاحين، تتبع ترقيم القطيع بالقرطاسة، وتأمين الأسعار المرجعية للمواطن.</p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- بوابة 1: المديرية والمسؤولين -->
+          <article class="portal-card portal-card--admin">
+            <div class="portal-icon">🏛️</div>
+            <h2>مكتب المسؤولين والمديرية</h2>
+            <p>مراقبة قاعدة بيانات الفلاحة بالإقليم، الدوسي الرقمي للكسابة، التحكم بالأسقف المرجعية ورصد المخالفات.</p>
+            <button type="button" onclick="showLoginModal('admin')">ولوج مكتب المدير الإقليمي 🔑</button>
+          </article>
+
+          <!-- بوابة 2: تقييد فلاح جديد والقطيع -->
+          <article class="portal-card portal-card--register">
+            <div class="portal-icon">📝</div>
+            <h2>تسجيل فلاح جديد والماشية</h2>
+            <p>خاص بالتقنيين ومسؤولي البيطرة لتسجيل الفلاحين الجدد، رفع صورهم، وإدخال البطاقة الصحية والطبية لكل حلقة.</p>
+            <button type="button" onclick="showLoginModal('register')">تقييد فلاح جديد ف النظام 🔑</button>
+          </article>
+
+          <!-- بوابة 3: فضاء الكساب والفلاح -->
+          <article class="portal-card portal-card--farmer">
+            <div class="portal-icon">🐑</div>
+            <h2>فضاء الكساب - دِيكْلارِي السلعة</h2>
+            <p>إدارة قطيع الماشية، التصريح المسبق بالسلعة وثمن البيع، تحميل ورقة السوق بالـ QR، ومعاملات الـ P2P.</p>
+            <button type="button" onclick="showLoginModal('farmer')">دخول الكساب لفضاءه 🔑</button>
+          </article>
+
+          <!-- بوابة 4: أصحاب الصنك والمراقبة ف الباب -->
+          <article class="portal-card portal-card--checkpoint">
+            <div class="portal-icon">👮</div>
+            <h2>أصحاب الصنك والمراقبة ف الباب</h2>
+            <p>سكانير QR بالكاميرا الحقيقية ف باب السوق، التحقق البدني وتأكيد الدخول، وحساب مبيعات الخروج فورياً.</p>
+            <button type="button" onclick="showLoginModal('checkpoint')">دخول مراقب باب السوق 🔑</button>
+          </article>
+
+          <!-- بوابة 5: المواطن والشاري (ولوج حر) -->
+          <article class="portal-card portal-card--buyer">
+            <div class="portal-icon">🛒</div>
+            <h2>المواطن والشاري (النقطة الخضراء)</h2>
+            <p>مسح حلقة الحولي، التحقق من السعر المرجعي، سماع المعلومات بالصوت، وتأكيد الشراء الفوري.</p>
+            <button type="button" onclick="navigateToRoute('buyer')">ولوج حر ومباشر للشاري 🔓</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= 2. لوحة تحكم المدير الإقليمي (ADMIN VIEW) ================= -->
+      <section id="adminView" class="route-view hidden">
+        <div class="view-header">
+          <h2>🏛️ مكتب المسؤول والمديرية الإقليمية لوزارة الفلاحة</h2>
+          <button class="logout-btn" onclick="logout()">تسجيل الخروج 🔴</button>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <span>مجموع الرؤوس المرقمة بالإقليم</span>
+            <strong id="statTotalHerd">1,482 رأس</strong>
+          </div>
+          <div class="stat-card">
+            <span>الكسابة المقيدين بالإقليم</span>
+            <strong id="statTotalFarmers">32 كساب قانوني</strong>
+          </div>
+          <div class="stat-card">
+            <span>محاولات المضاربة والخرق المحظورة</span>
+            <strong id="statBlockedSpeculators" class="color-red">9 حالات</strong>
+          </div>
+          <div class="stat-card">
+            <span>المبيعات المسجلة اليوم ف السوق</span>
+            <strong id="statSoldToday">43 رأس</strong>
+          </div>
+        </div>
+
+        <!-- قاعدة بيانات الفلاحة والدوسي الرقمي الشامل -->
+        <div class="farmer-registry-section">
+          <div class="registry-table-header">
+            <h3>📂 قاعدة بيانات الفلاحة والدوسي الرقمي بالإقليم</h3>
+            <!-- زر إضافة كساب جديد من طرف المسؤول الإداري -->
+            <button type="button" class="btn-add-farmer-admin" onclick="openAdminAddFarmerModal()">👤 إضافة فلاح جديد للمنظومة</button>
+          </div>
+          <p class="section-desc">الملف الرقمي المتكامل لكل كساب مرخص بالإقليم والماشية المسجلة باسمه والعمليات السابقة.</p>
+          
+          <div class="table-container">
+            <table class="farmer-data-table">
+              <thead>
+                <tr>
+                  <th>تصويرة الفلاح</th>
+                  <th>الاسم الكامل والـ CIN</th>
+                  <th>الهاتف والإقليم</th>
+                  <th>جرد القطيع الفعلي</th>
+                  <th>العمليات ف الباب</th>
+                  <th>الدوسي الرقمي للكساب</th>
+                  <th>الإجراءات الإدارية</th>
+                </tr>
+              </thead>
+              <tbody id="adminFarmerTableBody">
+                <!-- سيتم ملؤها ديناميكياً من جافاسكريبت مع دعم الفلاحين الجدد والحذف وسجل P2P -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <!-- التحكم فأسعار الوزارة المرجعية -->
+          <div class="caps-controller-card">
+            <h3>⚙️ تحديد سقف الأسعار المرجعية الحالية للوزارة (الدرهم/الرأس)</h3>
+            <div class="cap-form">
+              <div class="cap-input-row">
+                <label>🐑 الحولي (خروف/كبش):</label>
+                <input type="number" id="cap_sheep" value="2400" onchange="applyAdminCaps()">
+              </div>
+              <div class="cap-input-row">
+                <label>🐏 النعجة (أنثى الغنم):</label>
+                <input type="number" id="cap_ewe" value="2000" onchange="applyAdminCaps()">
+              </div>
+              <div class="cap-input-row">
+                <label>🐂 العجل:</label>
+                <input type="number" id="cap_calf" value="10000" onchange="applyAdminCaps()">
+              </div>
+              <div class="cap-input-row">
+                <label>🐄 البكرة (أنثى البقر):</label>
+                <input type="number" id="cap_cow" value="9000" onchange="applyAdminCaps()">
+              </div>
+              <button class="save-caps-btn" onclick="applyAdminCaps()">تحديث وحفظ أسقف الأسعار 🏛️</button>
+            </div>
+          </div>
+
+          <!-- سجلات مكافحة المضاربة التلقائية -->
+          <div class="anti-fraud-card">
+            <h3>🛑 سجل رصد المضاربة ومراقبة الخروقات (Anti-Speculation Logs)</h3>
+            <div class="log-list" id="antiFraudLogList">
+              <!-- سيتم تعبئتها ديناميكياً -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. بوابة مساعد تسجيل الفلاح والقطيع (REGISTER VIEW) ================= -->
+      <section id="registerView" class="route-view panel panel--register hidden">
+        <div class="view-header">
+          <h2>📝 تسجيل فلاح جديد وترقيم الماشية ف النظام</h2>
+          <button class="logout-btn" onclick="logout()">رجوع للمكتب الرئيسي 🏠</button>
+        </div>
+
+        <p class="section-desc">بوابة رسمية خاصة بموظفي وزارة الفلاحة والبيطرة لتقييد كساب جديد وتحديد الحالة الصحية لكل رأس ماشية بالرقم التسلسلي.</p>
+
+        <form id="newFarmerRegistrationForm" onsubmit="executeFarmerRegistration(event)">
+          
+          <!-- 1. البيانات الشخصية للفلاح -->
+          <div class="form-section-card">
+            <h3>👤 المعلومات الشخصية للفلاح</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regFarmerName">اسم الفلاح الكامل والنسب:</label>
+                <input type="text" id="regFarmerName" placeholder="مثال: الحاج الجيلاني" required>
+              </div>
+              <div class="form-group">
+                <label for="regFarmerCin">رقم بطاقة التعريف الوطنية (CIN) أو بطاقة الكساب:</label>
+                <input type="text" id="regFarmerCin" placeholder="مثال: G123456" required>
+              </div>
+              <div class="form-group">
+                <label for="regFarmerPhone">رقم هاتف الكساب:</label>
+                <input type="tel" id="regFarmerPhone" placeholder="مثال: 0661223344" required>
+              </div>
+              <div class="form-group">
+                <label for="regFarmerRegion">الإقليم / الجماعة الترابية:</label>
+                <input type="text" id="regFarmerRegion" placeholder="مثال: برشيد - الساحل أولاد حريز" required>
+              </div>
+              <div class="form-group">
+                <label>تصويرة الفلاح الكساب الشخصية:</label>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="regFarmerPhoto" accept="image/*" onchange="previewFarmerPhoto(event)">
+                  <div class="file-preview-area" id="farmerPhotoPreview">
+                    <span>📸 اضغط هنا لرفع تصويرة الكساب</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. البطاقة التقنية والطبية للرأس المسجل (البطاقة الصحية الشاملة) -->
+          <div class="form-section-card">
+            <h3>📋 البطاقة التقنية الشاملة لترقيم الرأس الأول ف القطيع</h3>
+            <p class="section-desc">المعلومات البيطرية والبدنية لكل رأس ماشية يتم ترقيمها بالقرطاسة الرسمية للوزارة. (تم إلغاء حقل الوزن تماماً)</p>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regAnimalTag">رقم الترقيم التسلسلي للحلقة (القرطاسة):</label>
+                <input type="text" id="regAnimalTag" placeholder="مثال: MA-2026-99001" required>
+              </div>
+              <div class="form-group">
+                <label for="regAnimalType">نوع الماشية المسجلة:</label>
+                <select id="regAnimalType" onchange="updateRegBreedOptions()">
+                  <option value="sheep">🐑 حولي (خروف/كبش)</option>
+                  <option value="ewe">🐏 نعجة (أنثى الحولي)</option>
+                  <option value="calf">🐂 عجل (ذكر البقر)</option>
+                  <option value="cow">🐄 بكرة (أنثى العجل)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="regAnimalBreed">سلالة الماشية:</label>
+                <select id="regAnimalBreed">
+                  <option value="سردي">سردي</option>
+                  <option value="تمحضيت">تمحضيت</option>
+                  <option value="بني كيل">بني كيل</option>
+                  <option value="أبي الجعد">أبي الجعد</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="regAnimalHealth">الحالة الصحية للرأس:</label>
+                <select id="regAnimalHealth">
+                  <option value="سليمة">سليمة وبصحة جيدة (قانونية) ✅</option>
+                  <option value="تحت العلاج">تحت العلاج والرقابة البيطرية 💊</option>
+                  <option value="مريضة">مريضة (ممنوعة من دخول السوق حالياً) ❌</option>
+                </select>
+              </div>
+              <!-- خانة تحميل تصويرة الماشية عالية الدقة مدمجة بالقرطاسة -->
+              <div class="form-group">
+                <label>تصويرة الماشية (Livestock Photo Upload):</label>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="regAnimalPhoto" accept="image/*" onchange="previewAnimalPhoto(event)">
+                  <div class="file-preview-area" id="animalPhotoPreview">
+                    <span>📸 اضغط لرفع تصويرة الماشية</span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label for="regAnimalNotes">ملاحظات بيطرية أو أمراض سابقة وتلقيحات:</label>
+                <input type="text" id="regAnimalNotes" placeholder="مثال: ملقح ضد الحمى القلاعية، وبصحة بدنية ممتازة.">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="pdf-btn-primary">قيد الفلاح ورقم الماشية ف قاعدة البيانات المركزية 📝</button>
+        </form>
+      </section>
+
+      <!-- ================= 4. فضاء الكساب والفلاح (FARMER VIEW) ================= -->
+      <section id="farmerView" class="route-view panel panel--farmer hidden">
+        <div class="view-header">
+          <div>
+            <h2>🐑 فضاء الكساب: <span id="farmerDisplayName">الحاج الجيلاني</span></h2>
+            <small>رقم بطاقة الكساب: <span id="farmerDisplayCin">G123456</span></small>
+          </div>
+          <button class="logout-btn" onclick="logout()">تسجيل الخروج 🔴</button>
+        </div>
+
+        <div id="farmerGateNotification" class="gate-alert info">
+          <span class="gate-alert-icon">ℹ️</span>
+          <div class="gate-alert-text">
+            <strong>حالة الكاميو ف باب السوق:</strong>
+            <p id="farmerGateStatusText">في انتظار تصريحك بالماشية للتحقق منها من طرف المراقب ف الباب.</p>
+          </div>
+        </div>
+
+        <div class="p2p-area-card">
+          <div class="p2p-header">
+            <h3>🤝 معاملات البيع والشراء المباشر بين الكسابة (P2P)</h3>
+            <p>حول ملكية الماشية ف البلاصة لكساب آخر بلا وسيط وبطريقة قانونية.</p>
+          </div>
+          <button type="button" class="p2p-btn" onclick="openP2pModal()">🤝 شراء مواشي مباشرة من كساب آخر</button>
+        </div>
+
+        <div class="voice-recognition-card">
+          <p class="voice-instruction">برك هنا وقول شحال هاز معاك للسوق وبشحال باغي تبيع</p>
+          <button class="mic-accent-btn" id="farmerMicButton" type="button">🎤</button>
+          <div class="mic-feedback-text" id="farmerMicFeedback">المايك واجد للاستماع بالدارجة المغربية 🇲🇦</div>
+        </div>
+
+        <!-- نظام تصريح القطيع المؤتمت برقم الترقيم (القرطاسة) مباشرة -->
+        <h3 class="section-title">📊 تصريح مسبق سريع بدخول الماشية للسوق</h3>
+        <p class="section-desc">ما كاينش العداد اليدوي! دخل دابا غير رقم الحلقة (القرطاسة) ديال البهيمة، والسيستم كيتعرف عليها ويصنفها فوريّاً ف تصريحك.</p>
+        
+        <div class="farmer-tag-declaration-panel">
+          <div class="form-group">
+            <label for="farmerDeclareTagInput">دخل رقم ترقيم الماشية (القرطاسة):</label>
+            <div class="search-input-row">
+              <input type="text" id="farmerDeclareTagInput" placeholder="مثال: MA-2026-00981">
+              <button type="button" class="btn-declare-tag-submit" onclick="declareAnimalByTag()">تأكيد التصريح / OK 🟢</button>
+            </div>
+            <!-- أرقام مساعدة للفلاح السريعة -->
+            <div class="quick-links-area">
+              <span>أقراطك المسجلة:</span>
+              <button type="button" onclick="fillDeclareTag('MA-2026-00981')">MA-2026-00981 (حولي)</button>
+              <button type="button" onclick="fillDeclareTag('MA-2026-55443')">MA-2026-55443 (حولي ثانٍ)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ملخص القطيع الحالي المصرح به صوتياً ورقمياً -->
+        <div class="farmer-live-declaration-summary">
+          <h4>الماشية المسجلة ف العربة الحالية المصرح بها للسوق اليوم:</h4>
+          <div class="table-container">
+            <table class="farmer-declaration-table">
+              <thead>
+                <tr>
+                  <th>تصويرة</th>
+                  <th>رقم الترقيم</th>
+                  <th>الفئة</th>
+                  <th>السلالة</th>
+                  <th>الثمن المصرح به (درهم)</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="farmerDeclaredTableBody">
+                <!-- يتم بناؤها بالكامل ديناميكياً من JS -->
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="dynamic-declaration-totals-card" id="farmerDeclarationTotalsBox">
+            <!-- الإحصاء التلقائي والمجموع -->
+          </div>
+        </div>
+
+        <button class="pdf-btn-primary" onclick="generatePerfectArabicPDF()">خرج ورقة السوق المعتمدة (PDF) 📄</button>
+      </section>
+
+      <!-- ================= 5. واجهة المراقبة والصنك (CHECKPOINT VIEW) ================= -->
+      <section id="checkpointView" class="route-view hidden">
+        <div class="view-header">
+          <h2>👮 إدارة المراقبة والصنك ف باب السوق</h2>
+          <button class="logout-btn" onclick="logout()">تسجيل الخروج 🔴</button>
+        </div>
+
+        <div class="checkpoint-layout">
+          <!-- سكانير الكود QR بالكاميرا الحقيقية والبيئة المحمولة -->
+          <div class="camera-scan-panel">
+            <h3>📷 كاميرا المسح الضوئي للكود QR (QR Reader)</h3>
+            <p class="section-desc">وجه كاميرا الهاتف نحو ورقة الكساب لقراءتها فوريّاً ف باب السوق.</p>
+            
+            <div class="camera-scan-viewport">
+              <div id="qrScannerReader"></div>
+              <div class="scan-laser-line" id="laserLine"></div>
+            </div>
+
+            <div class="camera-controls-row">
+              <button type="button" class="camera-btn" onclick="startRealWebcamScanner()">🎥 فتح الكاميرا الحقيقية</button>
+              <button type="button" class="logout-btn" onclick="stopRealWebcamScanner()">🛑 إيقاف الكاميرا</button>
+            </div>
+
+            <!-- محاكي سكان الورقة عند تعذر تشغيل الويبكام -->
+            <div class="scan-demo-selector">
+              <label>محاكي سكان الكود السريع (ف حالة عدم توفر كاميرا):</label>
+              <select id="checkpointScanSimulator" onchange="runSimulatedCheckpointScan()">
+                <option value="">-- اختار كساب لتجربة السكان السريع --</option>
+                <option value="الحاج الجيلاني">الحاج الجيلاني (مصرح بـ 3 رؤوس قانونية)</option>
+                <option value="أحمد البهجاوي">أحمد البهجاوي (مصرح بـ 1 رأس - خرق السعر)</option>
+                <option value="فلاح جديد">فلاح جديد (البيانات المسجلة حديثاً ف السيستم)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- جدول الماشية المفصل مع المجموع التلقائي ف الباب (UPGRADE CHECKPOINT VIEW) -->
+          <div class="verification-card-area">
+            <h3>📋 جدول تفاصيل الماشية ف العربة الممسوحة</h3>
+            <div id="checkpointScannedResult" class="scanned-info-card-empty">
+              يرجى سكان ورقة الكساب أولاً لإظهار البيانات والتحقق من الماشية...
+            </div>
+
+            <!-- أزرار حلقة التأكيد والرفض -->
+            <div id="checkpointActionLoop" class="checkpoint-decision-area hidden">
+              <div class="manual-counter-input">
+                <label>العدد الحقيقي المكتشف ف الكاميو (التحقق البدني):</label>
+                <div class="quantity-controller">
+                  <button type="button" onclick="adjustCheckpointPhysicalCount(-1)">−</button>
+                  <output id="checkpointPhysicalCount">0</output>
+                  <button type="button" onclick="adjustCheckpointPhysicalCount(1)">+</button>
+                </div>
+              </div>
+
+              <div class="decision-buttons-row">
+                <button class="btn-checkpoint-approve" onclick="resolveCheckpointStatus(true)">تأكيد الدخول (متطابق) 🟢</button>
+                <button class="btn-checkpoint-reject" onclick="resolveCheckpointStatus(false)">رفض الدخول (غير متطابق) 🔴</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- واجهة حساب الخروج ف الباب الآخر لسوق -->
+        <div class="checkout-control-section">
+          <h3>🔄 حساب الخروج وجرد المبيعات فوريّاً</h3>
+          <p class="section-desc">مراقبة الرؤوس المتبقية ف الكاميو لحساب المبيعات الحقيقية بالإقليم.</p>
+          
+          <div class="checkout-grid">
+            <div class="checkout-card-stat">
+              <span>الرؤوس اللي دخلات (Check-In)</span>
+              <strong id="checkpointInHerd">122</strong>
+            </div>
+            <div class="checkout-card-stat">
+              <span>الرؤوس اللي باقة ف الكاميو</span>
+              <div class="quantity-controller-mini">
+                <button type="button" onclick="adjustCheckoutRemaining(-1)">−</button>
+                <output id="checkpointRemainingHerd">40</output>
+                <button type="button" onclick="adjustCheckoutRemaining(1)">+</button>
+              </div>
+            </div>
+            <div class="checkout-card-stat">
+              <span>الرؤوس المبيوعة (Sold)</span>
+              <strong id="checkpointSoldHerd">82</strong>
+            </div>
+          </div>
+          <button class="btn-checkout-submit" onclick="submitCheckoutCalculation()">حساب الخروج وتحديث قاعدة البيانات المركزية 🔄</button>
+        </div>
+      </section>
+
+      <!-- ================= 6. واجهة المواطن والشاري (BUYER VIEW) ================= -->
+      <section id="buyerView" class="route-view hidden">
+        <div class="view-header">
+          <h2>🛒 فضاء المواطن والشاري - النقطة الخضراء</h2>
+          <button class="logout-btn" onclick="logout()">الرجوع للرئيسية 🏠</button>
+        </div>
+
+        <!-- صندوق البحث عن الرقم التسلسلي للقرطاسة -->
+        <div class="buyer-search-container">
+          <label for="buyerTagInput">كتب رقم ترقيم الحلقة (القرطاسة) ديال الحولي:</label>
+          <div class="search-input-row">
+            <input type="text" id="buyerTagInput" placeholder="مثال: MA-2026-00981">
+            <button type="button" class="btn-buyer-search" onclick="searchEarTagAsBuyer()">🔍 بحث وتحقق</button>
+          </div>
+
+          <div class="quick-links-area">
+            <span>أرقام سريعة للتجربة:</span>
+            <button type="button" onclick="fastSearchBuyer('MA-2026-00981')">MA-2026-00981 (قانوني ✅)</button>
+            <button type="button" onclick="fastSearchBuyer('MA-2026-11223')">MA-2026-11223 (مضاربة محظورة 🛑)</button>
+            <button type="button" onclick="fastSearchBuyer('MA-2026-55443')">MA-2026-55443 (فايت السقف 🔴)</button>
+          </div>
+        </div>
+
+        <!-- النتيجة المرئية الكبرى والبطاقة التقنية -->
+        <div id="buyerResultWrapper" class="buyer-result-box hidden">
+          <!-- النقطة الخضراء أو حمراء أو بلوكاج الشناقة -->
+          <div id="buyerSignalIndicator" class="signal-indicator">
+            <!-- ستتغير ديناميكيا بـ JS -->
+          </div>
+
+          <!-- البطاقة التقنية والطبية الشاملة للرأس مع عرض تصويرة الماشية مدمجة (بدون الوزن) -->
+          <div class="buyer-info-details-card">
+            <h3>📋 البطاقة التقنية والطبية الشاملة للرأس</h3>
+            
+            <div class="buyer-animal-photo-wrapper">
+              <img id="bDetailsAnimalPhoto" src="" alt="تصويرة الماشية" style="width:100%; max-height:220px; object-fit:cover; border-radius:18px; margin-bottom:14px; border:1px solid var(--line);" class="hidden">
+            </div>
+
+            <div class="details-row">
+              <span>السعر المرجعي لوزارة الفلاحة:</span>
+              <strong id="bDetailsRefPrice">2400 درهم</strong>
+            </div>
+            <div class="details-row">
+              <span>الثمن المصرح به من مولاه:</span>
+              <strong id="bDetailsFarmerPrice" class="color-green">2300 درهم</strong>
+            </div>
+            <div class="details-row">
+              <span>السن (العمر):</span>
+              <strong id="bDetailsAge">ثني</strong>
+            </div>
+            <div class="details-row">
+              <span>السلالة:</span>
+              <strong id="bDetailsBreed">سردي</strong>
+            </div>
+            <div class="details-row">
+              <span>الحالة الصحية والبيطرية:</span>
+              <strong id="bDetailsHealth" class="health-badge">سليمة ✅</strong>
+            </div>
+            <div class="details-row">
+              <span>الكساب الأصلي والمنشأ:</span>
+              <strong id="bDetailsOwner">الحاج الجيلاني</strong>
+            </div>
+          </div>
+
+          <div class="buyer-actions-row">
+            <button type="button" class="btn-audio-guide" onclick="playBuyerTextToSpeech()">🔊 اسمع المعلومات بالصوت (للعموم)</button>
+            <button type="button" class="btn-buyer-confirm" onclick="executeConsumerPurchase()">🤝 تأكيد الشراء المباشر</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= نافذة إضافة فلاح جديد من طرف المديرية (Admin Add Farmer Modal) ================= -->
+  <div id="adminAddFarmerModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👤 إضافة فلاح جديد للإقليم</h3>
+        <button class="close-btn" onclick="closeAdminAddFarmerModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="executeAdminAddFarmer(event)">
+          <div class="form-group">
+            <label for="addFarmerName">اسم الفلاح الكامل والنسب:</label>
+            <input type="text" id="addFarmerName" placeholder="مثال: الجيلاني السبتي" required>
+          </div>
+          <div class="form-group">
+            <label for="addFarmerCin">رقم بطاقة التعريف الوطنية (CIN):</label>
+            <input type="text" id="addFarmerCin" placeholder="مثال: GA88992" required>
+          </div>
+          <div class="form-group">
+            <label for="addFarmerPhone">رقم هاتف الكساب:</label>
+            <input type="tel" id="addFarmerPhone" placeholder="مثال: 0661998877" required>
+          </div>
+          <div class="form-group">
+            <label for="addFarmerRegion">الإقليم / الجماعة الترابية:</label>
+            <input type="text" id="addFarmerRegion" value="برشيد" required>
+          </div>
+          <div class="form-group">
+            <label>تصويرة الفلاح:</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="addFarmerPhoto" accept="image/*" onchange="previewAdminFarmerPhoto(event)">
+              <div class="file-preview-area" id="adminFarmerPhotoPreview">
+                <span>📸 اضغط لرفع تصويرة الفلاح</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="modal-submit-btn">إضافة فلاح للدوسي الرقمي 🤝</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نـوافذ الـلوغين المنبثقة للـحماية (Login Modals) ================= -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">قفل الحماية - تسجيل الدخول</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="loginModalBody">
+        <!-- سيتم توليد محتوى الفورم بناء على الدور -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة التبادل المباشر للكساب (P2P Trade Modal) ================= -->
+  <div id="p2pModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🤝 شراء مباشر وتحويل الملكية (P2P)</h3>
+        <button class="close-btn" onclick="closeP2pModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="p2pTradeForm" onsubmit="handleP2pTrade(event)">
+          <div class="form-group">
+            <label for="p2pTagInput">رقم قرطاسة الماشية اللي باغي تشريه:</label>
+            <input type="text" id="p2pTagInput" placeholder="مثال: MA-2026-00981" required>
+          </div>
+          <div class="form-group">
+            <label for="p2pPriceInput">الثمن المتفق عليه بيناتكم (درهم):</label>
+            <input type="number" id="p2pPriceInput" placeholder="مثال: 2350" required>
+          </div>
+          <button type="submit" class="modal-submit-btn">تأكيد تحويل الملكية فوراً 🤝</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة معلومات المشتري وتأكيد الشراء (Buyer Info Modal) ================= -->
+  <div id="buyerInfoModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color: #2e7d32; display: flex; align-items: center; gap: 8px;">📋 معلومات المشتري وتأكيد الطلب</h3>
+        <button class="close-btn" onclick="closeBuyerInfoModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #666; margin-bottom: 15px;">المرجو إدخال معلوماتك الصحيحة لإتمام عملية الشراء:</p>
+        <form id="buyer-info-form" onsubmit="submitBuyerPurchase(event)">
+          <!-- الاسم الكامل -->
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">الاسم الكامل:</label>
+            <input type="text" id="buyerFullname" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+          </div>
+
+          <!-- رقم البطاقة الوطنية -->
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">رقم البطاقة الوطنية (CIN):</label>
+            <input type="text" id="buyerCin" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" placeholder="مثال: OD12345">
+          </div>
+
+          <!-- نوع المشتري -->
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">صفة المشتري:</label>
+            <select id="buyer-type" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: white;">
+              <option value="citizen">مواطن عادي</option>
+              <option value="kasab">كساب / مربي ماشية</option>
+              <option value="cooperative">تعاونية / شركة فلاحية</option>
+            </select>
+          </div>
+
+          <!-- رقم الهاتف -->
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">رقم الهاتف:</label>
+            <input type="tel" id="buyerPhone" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" placeholder="0600000000">
+          </div>
+
+          <!-- بوطونة التأكيد -->
+          <button type="submit" style="width: 100%; padding: 10px; background-color: #2e7d32; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+            ✅ تأكيد الشراء وإرسال الطلب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

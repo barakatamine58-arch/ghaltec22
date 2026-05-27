@@ -1,0 +1,1383 @@
+:root {
+  --bg: #f4efe4;
+  --surface: rgba(255, 252, 245, 0.94);
+  --surface-strong: #fffaf0;
+  --text: #173027;
+  --muted: #547063;
+  --line: rgba(23, 48, 39, 0.12);
+  --green: #0f8f5a;
+  --green-soft: #d9f4e5;
+  --blue: #1583ff;
+  --blue-deep: #095ac5;
+  --red: #cf2e2e;
+  --red-soft: #ffe4e4;
+  --gold: #e8b84f;
+  --shadow: 0 20px 60px rgba(38, 58, 44, 0.12);
+  --radius: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(232, 184, 79, 0.28), transparent 28%),
+    linear-gradient(180deg, #f6f1e6 0%, #edf4ee 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  width: min(1160px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 10px 0 48px;
+}
+
+/* الهيدر الرئيسي للمنصة */
+.main-header {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+}
+
+.logo-area h1 {
+  margin: 0;
+  font-family: "Changa", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.logo-area small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* شريط تتبع المسار والـ Routing الفوري */
+.routing-nav {
+  display: flex;
+  gap: 8px;
+  background: var(--surface);
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.nav-link {
+  flex: 1;
+  text-align: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(23, 48, 39, 0.05);
+}
+
+.nav-link.active {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 8px 20px rgba(15, 143, 90, 0.25);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* الصفحة الرئيسية والتصاميم الديكورية */
+.welcome-banner {
+  text-align: center;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+}
+
+.welcome-banner h2 {
+  font-family: "Changa", sans-serif;
+  font-size: 1.8rem;
+  margin: 0 0 10px;
+}
+
+.welcome-banner p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* شبكة البوابات */
+.portal-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.portal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+}
+
+.portal-icon {
+  width: 72px;
+  height: 72px;
+  background: white;
+  border-radius: 20px;
+  font-size: 2.4rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+}
+
+.portal-card h2 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+
+.portal-card p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.portal-card button,
+.pdf-btn-primary,
+.save-caps-btn,
+.p2p-btn,
+.modal-submit-btn,
+.btn-checkpoint-approve,
+.btn-checkpoint-reject,
+.btn-checkout-submit,
+.btn-buyer-search,
+.btn-audio-guide,
+.btn-buyer-confirm,
+.logout-btn,
+.camera-btn {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.portal-card--admin .portal-icon { background: #ebe4ff; }
+.portal-card--admin button { background: #4d2c9d; color: white; }
+
+.portal-card--register .portal-icon { background: #ffeed9; }
+.portal-card--register button { background: #a45612; color: white; }
+
+.portal-card--farmer .portal-icon { background: #dff3ff; }
+.portal-card--farmer button { background: #0f68ad; color: white; }
+
+.portal-card--checkpoint .portal-icon { background: #e3f6e8; }
+.portal-card--checkpoint button { background: #17764d; color: white; }
+
+.portal-card--buyer .portal-icon { background: #ffdfeb; }
+.portal-card--buyer button { background: #c12964; color: white; }
+
+/* لوحة التحكم والمديرية */
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.view-header h2 {
+  font-family: "Changa", sans-serif;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.logout-btn {
+  width: auto;
+  min-height: 42px;
+  padding: 0 18px;
+  background: rgba(207, 46, 46, 0.1);
+  color: var(--red);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* إحصائيات الإدارة */
+.dashboard-stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.stat-card strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.color-red { color: var(--red); }
+
+.admin-layout {
+  display: grid;
+  gap: 18px;
+}
+
+.caps-controller-card,
+.anti-fraud-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.caps-controller-card h3,
+.anti-fraud-card h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.cap-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cap-input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cap-input-row label {
+  font-weight: 700;
+}
+
+.cap-input-row input {
+  width: 120px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  font-weight: 700;
+}
+
+.save-caps-btn {
+  background: var(--green);
+  color: white;
+  margin-top: 10px;
+}
+
+/* قائمة الخروقات */
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.log-item {
+  padding: 14px;
+  border-radius: 14px;
+  border-right: 4px solid;
+}
+
+.log-danger {
+  background: var(--red-soft);
+  border-right-color: var(--red);
+  color: #8c1616;
+}
+
+.log-warning {
+  background: #fff0d0;
+  border-right-color: var(--gold);
+  color: #8c5d16;
+}
+
+.log-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.log-badge {
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.log-item p {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+}
+
+.log-details {
+  opacity: 0.85;
+}
+
+/* فضاء الكساب */
+.gate-alert {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1px solid;
+}
+
+.gate-alert.info {
+  background: #e7f1ff;
+  border-color: rgba(21, 131, 255, 0.15);
+  color: var(--blue-deep);
+}
+
+.gate-alert.success {
+  background: #e4faea;
+  border-color: rgba(15, 143, 90, 0.15);
+  color: #0c6a44;
+}
+
+.gate-alert.danger {
+  background: var(--red-soft);
+  border-color: rgba(207, 46, 46, 0.15);
+  color: #921c1c;
+}
+
+.gate-alert-icon {
+  font-size: 1.6rem;
+}
+
+.gate-alert-text p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.p2p-area-card {
+  background: #fff0d0;
+  border: 1px solid rgba(232, 184, 79, 0.25);
+  padding: 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.p2p-header h3 {
+  margin: 0 0 6px;
+  font-family: "Changa", sans-serif;
+  font-size: 1.15rem;
+}
+
+.p2p-header p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #8c5d16;
+}
+
+.p2p-btn {
+  background: var(--text);
+  color: white;
+}
+
+/* الميكروفون بالدارجة */
+.voice-recognition-card {
+  background: linear-gradient(180deg, #e7f1ff 0%, #d5e8ff 100%);
+  padding: 20px;
+  border-radius: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.voice-instruction {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 14px;
+}
+
+.mic-accent-btn {
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(21, 131, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mic-accent-btn.listening {
+  animation: pulse-mic 1.2s infinite;
+}
+
+@keyframes pulse-mic {
+  0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(21, 131, 255, 0.3); }
+  50% { transform: scale(1.08); box-shadow: 0 10px 34px rgba(21, 131, 255, 0.5); }
+}
+
+.mic-feedback-text {
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+
+.section-title {
+  font-family: "Changa", sans-serif;
+  margin: 20px 0 12px;
+  font-size: 1.25rem;
+}
+
+/* شبكة قطيع الماشية */
+.livestock-inventory-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.inventory-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.animal-img {
+  font-size: 2.2rem;
+}
+
+.card-header h4 {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+}
+
+.card-header small {
+  color: var(--muted);
+}
+
+.price-input-wrapper {
+  margin-bottom: 14px;
+}
+
+.price-input-wrapper label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.price-input-wrapper input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.price-alert {
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 6px;
+  border: 1px solid rgba(207, 46, 46, 0.12);
+}
+
+.quantity-controller,
+.quantity-controller-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.03);
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.quantity-controller button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--text);
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.quantity-controller output {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.quantity-controller-mini button {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--text);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.quantity-controller-mini output {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.pdf-btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+/* واجهة المراقبة والصنك الحقيقية */
+.checkpoint-layout {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.camera-scan-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.camera-scan-panel h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 14px;
+}
+
+.camera-scan-viewport {
+  position: relative;
+  min-height: 240px;
+  background: linear-gradient(180deg, #1b1f2a 0%, #303649 100%);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#qrScannerReader {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#qrScannerReader video {
+  object-fit: cover !important;
+  border-radius: 20px;
+}
+
+.scan-laser-line {
+  position: absolute;
+  inset-inline: 14px;
+  height: 3px;
+  background: #61ff8d;
+  box-shadow: 0 0 20px rgba(97, 255, 141, 0.9);
+  animation: laser-scan 2s infinite linear;
+  z-index: 10;
+}
+
+@keyframes laser-scan {
+  0% { top: 15%; }
+  50% { top: 85%; }
+  100% { top: 15%; }
+}
+
+.camera-controls-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.camera-btn {
+  background: var(--blue);
+  color: white;
+}
+
+.scan-demo-selector {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scan-demo-selector select {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 10px;
+}
+
+.verification-card-area {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.verification-card-area h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 14px;
+}
+
+.scanned-info-card-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 10px;
+  font-weight: 500;
+}
+
+.scanned-info-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.verified-header-success {
+  background: #e4faea;
+  color: #0c6a44;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.verified-header-warning {
+  background: #fff0d0;
+  color: #8c5d16;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.verified-body ul {
+  padding-right: 20px;
+  margin: 8px 0;
+}
+
+.checkpoint-decision-area {
+  background: #fffaf0;
+  border: 1px solid rgba(232, 184, 79, 0.25);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.manual-counter-input {
+  margin-bottom: 14px;
+}
+
+.manual-counter-input label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.decision-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn-checkpoint-approve {
+  background: var(--green);
+  color: white;
+}
+
+.btn-checkpoint-reject {
+  background: var(--red);
+  color: white;
+}
+
+.scan-approved {
+  background: #e4faea;
+  color: #0c6a44;
+  border: 2px solid var(--green);
+}
+
+.scan-rejected {
+  background: var(--red-soft);
+  color: #8c1616;
+  border: 2px solid var(--red);
+}
+
+.checkout-control-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  margin-top: 20px;
+  box-shadow: var(--shadow);
+}
+
+.checkout-control-section h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 6px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.checkout-card-stat {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.checkout-card-stat span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.checkout-card-stat strong {
+  font-size: 1.4rem;
+}
+
+.btn-checkout-submit {
+  background: var(--text);
+  color: white;
+}
+
+/* واجهة المواطن والشاري */
+.buyer-search-container {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.buyer-search-container label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.search-input-row {
+  display: grid;
+  gap: 10px;
+}
+
+.search-input-row input {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.btn-buyer-search {
+  background: var(--green);
+  color: white;
+}
+
+.quick-links-area {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.quick-links-area span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.quick-links-area button {
+  background: rgba(0,0,0,0.03);
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.buyer-result-box {
+  margin-top: 18px;
+}
+
+.signal-indicator {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid;
+  margin-bottom: 16px;
+}
+
+.signal-indicator.success-green {
+  background: #e4faea;
+  color: #0c6a44;
+  border-color: rgba(15, 143, 90, 0.15);
+}
+
+.signal-indicator.warning-price {
+  background: var(--red-soft);
+  color: #921c1c;
+  border-color: rgba(207, 46, 46, 0.15);
+}
+
+.signal-indicator.danger-speculation {
+  background: var(--red-soft);
+  color: #921c1c;
+  border-color: rgba(207, 46, 46, 0.15);
+  border-width: 2px;
+}
+
+.lockup-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.signal-indicator h3 {
+  margin: 0;
+  font-family: "Changa", sans-serif;
+  font-size: 1.15rem;
+}
+
+.signal-indicator p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.buyer-info-details-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.buyer-info-details-card h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.details-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(23, 48, 39, 0.1);
+  margin-bottom: 10px;
+}
+
+.details-row:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.details-row span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.details-row strong {
+  font-size: 1.05rem;
+}
+
+.health-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.health-good { background: #e4faea; color: #0c6a44; }
+.health-bad { background: var(--red-soft); color: #8c1616; }
+
+.color-green { color: var(--green); }
+
+.buyer-actions-row {
+  display: grid;
+  gap: 10px;
+}
+
+.btn-audio-guide {
+  background: #eef0ff;
+  color: #393c9f;
+}
+
+.btn-buyer-confirm {
+  background: var(--green);
+  color: white;
+}
+
+/* تصميم جدول الكسابة الإقليمي المتطور */
+.farmer-registry-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.farmer-registry-section h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 6px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+.farmer-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  min-width: 800px;
+}
+
+.farmer-data-table th,
+.farmer-data-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.farmer-data-table th {
+  background: var(--green-soft);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.farmer-data-table td {
+  background: white;
+}
+
+.table-farmer-photo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green);
+}
+
+.farmer-table-name {
+  font-size: 1.05rem;
+}
+
+.farmer-table-cin {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.farmer-table-region {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.inventory-table-metrics span,
+.logs-table-metrics span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.farmer-dossier-folder summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+
+.dossier-inner-content {
+  background: #f7faff;
+  border: 1px solid #d0e4ff;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #c4d7f3;
+  padding-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.dossier-tag-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.health-micro-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* بوابة التقييد للفلاح الجديد */
+.form-section-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.form-section-card h3 {
+  font-family: "Changa", sans-serif;
+  margin: 0 0 14px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.file-upload-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+}
+
+.file-upload-wrapper input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.file-preview-area {
+  width: 100%;
+  height: 120px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+  background: rgba(0,0,0,0.01);
+}
+
+/* النوافذ المنبثقة للولوج */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 48, 39, 0.6);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-family: "Changa", sans-serif;
+  font-size: 1.25rem;
+}
+
+.close-btn {
+  background: none;
+  border: 0;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  background: white;
+}
+
+.modal-submit-btn {
+  background: var(--green);
+  color: white;
+}
+
+/* التوست العائم */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(23, 48, 39, 0.95);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  font-weight: 700;
+  z-index: 2000;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 700px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .admin-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .livestock-inventory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-input-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .buyer-actions-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .full-width {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .checkpoint-layout {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+/* تنسيق إدارة الفلاحة ومكافحة المضاربة */
+.registry-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn-add-farmer-admin {
+  width: auto !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  background: var(--green);
+  color: white;
+  font-size: 0.9rem !important;
+  font-weight: 700;
+}
+
+.btn-delete-farmer-admin {
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  background: rgba(207, 46, 46, 0.1);
+  color: var(--red);
+  border: 1px solid rgba(207, 46, 46, 0.2);
+  font-size: 0.85rem !important;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-delete-farmer-admin:hover {
+  background: var(--red);
+  color: white;
+}
+
+.buyer-animal-photo-wrapper {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
